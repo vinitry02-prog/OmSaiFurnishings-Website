@@ -1,0 +1,381 @@
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* ---------------- Preloader ---------------- */
+  var preloader = document.getElementById('preloader');
+  window.addEventListener('load', function () {
+    setTimeout(function () { preloader.classList.add('hide'); }, 350);
+  });
+  // Fallback in case 'load' is slow to fire for the user
+  setTimeout(function () { preloader.classList.add('hide'); }, 2500);
+
+  /* ---------------- Footer year ---------------- */
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------------- Sticky header + scrollspy ---------------- */
+  var header = document.getElementById('siteHeader');
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
+  var sections = navLinks
+    .map(function (l) { return document.querySelector(l.getAttribute('href')); })
+    .filter(Boolean);
+
+  function onScroll() {
+    if (window.scrollY > 40) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+
+    var backBtn = document.getElementById('backToTop');
+    if (backBtn) {
+      if (window.scrollY > 600) backBtn.classList.add('show');
+      else backBtn.classList.remove('show');
+    }
+
+    var scrollPos = window.scrollY + 140;
+    var current = null;
+    sections.forEach(function (sec) {
+      if (sec && sec.offsetTop <= scrollPos) current = sec;
+    });
+    navLinks.forEach(function (l) {
+      l.classList.toggle('active', current && l.getAttribute('href') === '#' + current.id);
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------------- Mobile nav toggle ---------------- */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  if (navToggle) {
+    navToggle.addEventListener('click', function () {
+      var open = mainNav.classList.toggle('open');
+      navToggle.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    navLinks.forEach(function (l) {
+      l.addEventListener('click', function () {
+        mainNav.classList.remove('open');
+        navToggle.classList.remove('open');
+      });
+    });
+  }
+
+  /* ---------------- Back to top ---------------- */
+  var backToTop = document.getElementById('backToTop');
+  if (backToTop) {
+    backToTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* ---------------- Scroll reveal ---------------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------------- Gallery data + render ---------------- */
+  var galleryData = [
+    { src: 'assets/img/sofa/sofa-4.jpg', cat: 'sofa', caption: 'Grey fabric L-shape sectional' },
+    { src: 'assets/img/sofa/sofa-8.jpg', cat: 'sofa', caption: 'Tufted wingback sofa' },
+    { src: 'assets/img/bed/bed-1.jpg', cat: 'bed', caption: 'Round tufted velvet bed' },
+    { src: 'assets/img/sofa/sofa-13.jpg', cat: 'sofa', caption: 'Maroon quilted sectional with ottomans' },
+    { src: 'assets/img/bed/bed-4.jpg', cat: 'bed', caption: 'Upholstered platform bed, bedroom suite' },
+    { src: 'assets/img/sofa/sofa-1.jpg', cat: 'sofa', caption: 'Curved fabric sofa set' },
+    { src: 'assets/img/sofa/sofa-9.jpg', cat: 'sofa', caption: 'Leatherette corner sofa' },
+    { src: 'assets/img/bed/bed-2.jpg', cat: 'bed', caption: 'Panel headboard bed, warm tones' },
+    { src: 'assets/img/sofa/sofa-2.jpg', cat: 'sofa', caption: 'Classic three-seater sofa' },
+    { src: 'assets/img/sofa/sofa-10.jpg', cat: 'sofa', caption: 'Modern L-shape, box room fit' },
+    { src: 'assets/img/bed/bed-5.jpg', cat: 'bed', caption: 'Storage bed with side tables' },
+    { src: 'assets/img/sofa/sofa-3.jpg', cat: 'sofa', caption: 'Compact sofa for small living rooms' },
+    { src: 'assets/img/sofa/sofa-11.jpg', cat: 'sofa', caption: 'Premium fabric sectional, bay window fit' },
+    { src: 'assets/img/bed/bed-3.jpg', cat: 'bed', caption: 'Bedroom set with matching wardrobe' },
+    { src: 'assets/img/sofa/sofa-5.jpg', cat: 'sofa', caption: 'Two-tone leatherette sofa' },
+    { src: 'assets/img/sofa/sofa-6.jpg', cat: 'sofa', caption: 'Beige fabric family sofa' },
+    { src: 'assets/img/sofa/sofa-7.jpg', cat: 'sofa', caption: 'Formal sitting-room sofa set' },
+    { src: 'assets/img/sofa/sofa-12.jpg', cat: 'sofa', caption: 'Contemporary sectional, statement cushions' }
+  ];
+
+  var galleryGrid = document.getElementById('galleryGrid');
+  if (galleryGrid) {
+    galleryGrid.innerHTML = galleryData.map(function (item, i) {
+      return '<div class="gallery-item" data-cat="' + item.cat + '" data-index="' + i + '">' +
+        '<img src="' + item.src + '" alt="' + item.caption + ' — Om Sai Furnishings, Uttam Nagar Delhi" loading="lazy">' +
+        '<div class="gallery-item-overlay"><span>' + item.caption + '</span></div>' +
+        '</div>';
+    }).join('');
+  }
+
+  /* ---------------- Gallery filter ---------------- */
+  var tabs = document.querySelectorAll('.swatch-tab');
+  var items = document.querySelectorAll('.gallery-item');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      var filter = tab.getAttribute('data-filter');
+      document.querySelectorAll('.gallery-item').forEach(function (item) {
+        var show = filter === 'all' || item.getAttribute('data-cat') === filter;
+        item.classList.toggle('hidden-item', !show);
+      });
+    });
+  });
+
+  /* ---------------- Lightbox ---------------- */
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightboxImg');
+  var lightboxCaption = document.getElementById('lightboxCaption');
+  var currentIndex = 0;
+
+  function openLightbox(index) {
+    var visibleItems = Array.prototype.slice.call(document.querySelectorAll('.gallery-item:not(.hidden-item)'));
+    var realIndex = galleryData.findIndex(function (d, i) { return i === index; });
+    currentIndex = realIndex;
+    showLightbox();
+  }
+  function showLightbox() {
+    var item = galleryData[currentIndex];
+    if (!item) return;
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.caption;
+    lightboxCaption.textContent = item.caption;
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+  }
+  document.addEventListener('click', function (e) {
+    var galItem = e.target.closest('.gallery-item');
+    if (galItem) {
+      currentIndex = parseInt(galItem.getAttribute('data-index'), 10);
+      showLightbox();
+    }
+  });
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+  }
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+  document.getElementById('lightboxPrev').addEventListener('click', function () {
+    currentIndex = (currentIndex - 1 + galleryData.length) % galleryData.length;
+    showLightbox();
+  });
+  document.getElementById('lightboxNext').addEventListener('click', function () {
+    currentIndex = (currentIndex + 1) % galleryData.length;
+    showLightbox();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') document.getElementById('lightboxNext').click();
+    if (e.key === 'ArrowLeft') document.getElementById('lightboxPrev').click();
+  });
+
+  /* ---------------- Craftsmanship video preview (muted, in-card) ---------------- */
+  var craftCards = Array.prototype.slice.call(document.querySelectorAll('.craft-card'));
+  var reelSources = craftCards.map(function (card) {
+    var v = card.querySelector('video');
+    var tag = card.querySelector('.craft-tag');
+    return { src: v.getAttribute('src').split('#')[0], caption: tag ? tag.textContent : '' };
+  });
+
+  /* Rail prev/next arrow buttons — scroll the row like a slider */
+  var craftRail = document.getElementById('craftRail');
+  var craftRailPrev = document.getElementById('craftRailPrev');
+  var craftRailNext = document.getElementById('craftRailNext');
+  if (craftRail && craftRailPrev && craftRailNext) {
+    function railStep() {
+      var card = craftRail.querySelector('.craft-card');
+      var cardWidth = card ? card.getBoundingClientRect().width : 230;
+      var gap = 18;
+      return Math.round((cardWidth + gap) * 2); // scroll ~2 cards per click
+    }
+    function updateRailNavState() {
+      var maxScroll = craftRail.scrollWidth - craftRail.clientWidth - 2;
+      craftRailPrev.disabled = craftRail.scrollLeft <= 2;
+      craftRailNext.disabled = craftRail.scrollLeft >= maxScroll;
+    }
+    craftRailPrev.addEventListener('click', function () {
+      craftRail.scrollBy({ left: -railStep(), behavior: 'smooth' });
+    });
+    craftRailNext.addEventListener('click', function () {
+      craftRail.scrollBy({ left: railStep(), behavior: 'smooth' });
+    });
+    craftRail.addEventListener('scroll', updateRailNavState, { passive: true });
+    window.addEventListener('resize', updateRailNavState);
+    updateRailNavState();
+  }
+
+  craftCards.forEach(function (card) {
+    var video = card.querySelector('video');
+    var playBtn = card.querySelector('.craft-play');
+    var idx = parseInt(card.getAttribute('data-index'), 10);
+
+    function openThisReel() { openReel(idx); }
+    playBtn.addEventListener('click', function (e) { e.stopPropagation(); openThisReel(); });
+    card.addEventListener('click', openThisReel);
+    video.addEventListener('click', function (e) { e.stopPropagation(); openThisReel(); });
+  });
+
+  /* Autoplay-in-view for craft video previews (muted, so browsers allow it) */
+  if ('IntersectionObserver' in window) {
+    var craftIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var video = entry.target.querySelector('video');
+        if (entry.isIntersecting) {
+          video.play().catch(function () {});
+        } else {
+          video.pause();
+        }
+      });
+    }, { threshold: 0.6 });
+    craftCards.forEach(function (c) { craftIO.observe(c); });
+  }
+
+  /* ---------------- Reel modal (zoomed video WITH sound) ---------------- */
+  var reelModal = document.getElementById('reelModal');
+  var reelVideo = document.getElementById('reelVideo');
+  var reelTag = document.getElementById('reelTag');
+  var reelMuteBtn = document.getElementById('reelMute');
+  var reelSoundOn = document.getElementById('reelSoundOn');
+  var reelSoundOff = document.getElementById('reelSoundOff');
+  var reelCurrent = 0;
+  var reelUserMuted = false;
+
+  function openReel(index) {
+    if (!reelSources.length) return;
+    reelCurrent = (index + reelSources.length) % reelSources.length;
+    var item = reelSources[reelCurrent];
+    reelVideo.pause();
+    reelVideo.src = item.src;
+    reelVideo.muted = reelUserMuted;
+    reelVideo.loop = true;
+    reelTag.textContent = item.caption;
+    updateMuteIcon();
+    reelModal.classList.add('open');
+    reelModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    var playPromise = reelVideo.play();
+    if (playPromise && playPromise.catch) {
+      playPromise.catch(function () {
+        /* Autoplay with sound blocked — fall back to muted autoplay */
+        reelVideo.muted = true;
+        reelUserMuted = true;
+        updateMuteIcon();
+        reelVideo.play().catch(function () {});
+      });
+    }
+  }
+
+  function closeReel() {
+    reelModal.classList.remove('open');
+    reelModal.setAttribute('aria-hidden', 'true');
+    reelVideo.pause();
+    reelVideo.removeAttribute('src');
+    reelVideo.load();
+    document.body.style.overflow = '';
+  }
+
+  function showReelAt(index) { openReel(index); }
+  function nextReel() { showReelAt(reelCurrent + 1); }
+  function prevReel() { showReelAt(reelCurrent - 1); }
+
+  function updateMuteIcon() {
+    reelSoundOn.style.display = reelVideo.muted ? 'none' : 'block';
+    reelSoundOff.style.display = reelVideo.muted ? 'block' : 'none';
+  }
+
+  reelMuteBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    reelVideo.muted = !reelVideo.muted;
+    reelUserMuted = reelVideo.muted;
+    updateMuteIcon();
+  });
+
+  document.getElementById('reelClose').addEventListener('click', closeReel);
+  document.getElementById('reelBackdrop').addEventListener('click', closeReel);
+  document.getElementById('reelNext').addEventListener('click', function (e) { e.stopPropagation(); nextReel(); });
+  document.getElementById('reelPrev').addEventListener('click', function (e) { e.stopPropagation(); prevReel(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!reelModal.classList.contains('open')) return;
+    if (e.key === 'Escape') closeReel();
+    if (e.key === 'ArrowRight') nextReel();
+    if (e.key === 'ArrowLeft') prevReel();
+  });
+
+  /* Swipe support for mobile */
+  (function () {
+    var touchStartX = 0, touchStartY = 0;
+    var stage = document.querySelector('.reel-stage');
+    stage.addEventListener('touchstart', function (e) {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].screenX - touchStartX;
+      var dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) nextReel(); else prevReel();
+      }
+    }, { passive: true });
+  })();
+
+  /* ---------------- Testimonials slider ---------------- */
+  var testiTrack = document.getElementById('testiTrack');
+  var testiDotsWrap = document.getElementById('testiDots');
+  if (testiTrack) {
+    var slides = testiTrack.children.length;
+    var dots = [];
+    for (var i = 0; i < slides; i++) {
+      var dot = document.createElement('button');
+      if (i === 0) dot.classList.add('active');
+      dot.setAttribute('aria-label', 'Show testimonial ' + (i + 1));
+      (function (idx) {
+        dot.addEventListener('click', function () { goToSlide(idx); });
+      })(i);
+      testiDotsWrap.appendChild(dot);
+      dots.push(dot);
+    }
+    var slideIndex = 0;
+    function goToSlide(idx) {
+      slideIndex = idx;
+      testiTrack.style.transform = 'translateX(-' + (idx * 100) + '%)';
+      dots.forEach(function (d, i) { d.classList.toggle('active', i === idx); });
+    }
+    var autoSlide = setInterval(function () {
+      goToSlide((slideIndex + 1) % slides);
+    }, 6000);
+    testiTrack.addEventListener('mouseenter', function () { clearInterval(autoSlide); });
+  }
+
+  /* ---------------- Order form -> WhatsApp ---------------- */
+  var orderForm = document.getElementById('orderForm');
+  if (orderForm) {
+    orderForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('fName').value.trim();
+      var phone = document.getElementById('fPhone').value.trim();
+      var need = document.getElementById('fNeed').value;
+      var msg = document.getElementById('fMsg').value.trim();
+
+      var text = 'Hi Om Sai Furnishings, I would like to enquire:\n' +
+        'Name: ' + name + '\n' +
+        'Phone: ' + phone + '\n' +
+        'Requirement: ' + need +
+        (msg ? '\nDetails: ' + msg : '');
+
+      var url = 'https://wa.me/918510009791?text=' + encodeURIComponent(text);
+      window.open(url, '_blank');
+    });
+  }
+
+});
