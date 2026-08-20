@@ -84,24 +84,24 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ---------------- Gallery data + render ---------------- */
   var galleryData = [
-    { src: 'assets/img/sofa/sofa-4.jpg', cat: 'sofa', caption: 'Grey fabric L-shape sectional' },
-    { src: 'assets/img/sofa/sofa-8.jpg', cat: 'sofa', caption: 'Tufted wingback sofa' },
-    { src: 'assets/img/bed/bed-1.jpg', cat: 'bed', caption: 'Round tufted velvet bed' },
-    { src: 'assets/img/sofa/sofa-13.jpg', cat: 'sofa', caption: 'Maroon quilted sectional with ottomans' },
-    { src: 'assets/img/bed/bed-4.jpg', cat: 'bed', caption: 'Upholstered platform bed, bedroom suite' },
-    { src: 'assets/img/sofa/sofa-1.jpg', cat: 'sofa', caption: 'Curved fabric sofa set' },
-    { src: 'assets/img/sofa/sofa-9.jpg', cat: 'sofa', caption: 'Leatherette corner sofa' },
-    { src: 'assets/img/bed/bed-2.jpg', cat: 'bed', caption: 'Panel headboard bed, warm tones' },
-    { src: 'assets/img/sofa/sofa-2.jpg', cat: 'sofa', caption: 'Classic three-seater sofa' },
-    { src: 'assets/img/sofa/sofa-10.jpg', cat: 'sofa', caption: 'Modern L-shape, box room fit' },
-    { src: 'assets/img/bed/bed-5.jpg', cat: 'bed', caption: 'Storage bed with side tables' },
-    { src: 'assets/img/sofa/sofa-3.jpg', cat: 'sofa', caption: 'Compact sofa for small living rooms' },
-    { src: 'assets/img/sofa/sofa-11.jpg', cat: 'sofa', caption: 'Premium fabric sectional, bay window fit' },
-    { src: 'assets/img/bed/bed-3.jpg', cat: 'bed', caption: 'Bedroom set with matching wardrobe' },
-    { src: 'assets/img/sofa/sofa-5.jpg', cat: 'sofa', caption: 'Two-tone leatherette sofa' },
-    { src: 'assets/img/sofa/sofa-6.jpg', cat: 'sofa', caption: 'Beige fabric family sofa' },
-    { src: 'assets/img/sofa/sofa-7.jpg', cat: 'sofa', caption: 'Formal sitting-room sofa set' },
-    { src: 'assets/img/sofa/sofa-12.jpg', cat: 'sofa', caption: 'Contemporary sectional, statement cushions' }
+    { src: 'sofa/sofa-4.jpg', cat: 'sofa', caption: 'Grey fabric L-shape sectional' },
+    { src: 'sofa/sofa-8.jpg', cat: 'sofa', caption: 'Tufted wingback sofa' },
+    { src: 'bed/bed-1.jpg', cat: 'bed', caption: 'Round tufted velvet bed' },
+    { src: 'sofa/sofa-13.jpg', cat: 'sofa', caption: 'Maroon quilted sectional with ottomans' },
+    { src: 'bed/bed-4.jpg', cat: 'bed', caption: 'Upholstered platform bed, bedroom suite' },
+    { src: 'sofa/sofa-1.jpg', cat: 'sofa', caption: 'Curved fabric sofa set' },
+    { src: 'sofa/sofa-9.jpg', cat: 'sofa', caption: 'Leatherette corner sofa' },
+    { src: 'bed/bed-2.jpg', cat: 'bed', caption: 'Panel headboard bed, warm tones' },
+    { src: 'sofa/sofa-2.jpg', cat: 'sofa', caption: 'Classic three-seater sofa' },
+    { src: 'sofa/sofa-10.jpg', cat: 'sofa', caption: 'Modern L-shape, box room fit' },
+    { src: 'bed/bed-5.jpg', cat: 'bed', caption: 'Storage bed with side tables' },
+    { src: 'sofa/sofa-3.jpg', cat: 'sofa', caption: 'Compact sofa for small living rooms' },
+    { src: 'sofa/sofa-11.jpg', cat: 'sofa', caption: 'Premium fabric sectional, bay window fit' },
+    { src: 'bed/bed-3.jpg', cat: 'bed', caption: 'Bedroom set with matching wardrobe' },
+    { src: 'sofa/sofa-5.jpg', cat: 'sofa', caption: 'Two-tone leatherette sofa' },
+    { src: 'sofa/sofa-6.jpg', cat: 'sofa', caption: 'Beige fabric family sofa' },
+    { src: 'sofa/sofa-7.jpg', cat: 'sofa', caption: 'Formal sitting-room sofa set' },
+    { src: 'sofa/sofa-12.jpg', cat: 'sofa', caption: 'Contemporary sectional, statement cushions' }
   ];
 
   var galleryGrid = document.getElementById('galleryGrid');
