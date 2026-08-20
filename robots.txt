@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vinitry02-prog.github.io/OmSaiFurnishings-Website/sitemap.xml
