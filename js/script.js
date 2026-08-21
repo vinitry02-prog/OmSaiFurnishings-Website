@@ -101,7 +101,28 @@ document.addEventListener('DOMContentLoaded', function () {
     { src: 'sofa/sofa-5.jpg', cat: 'sofa', caption: 'Two-tone leatherette sofa' },
     { src: 'sofa/sofa-6.jpg', cat: 'sofa', caption: 'Beige fabric family sofa' },
     { src: 'sofa/sofa-7.jpg', cat: 'sofa', caption: 'Formal sitting-room sofa set' },
-    { src: 'sofa/sofa-12.jpg', cat: 'sofa', caption: 'Contemporary sectional, statement cushions' }
+    { src: 'sofa/sofa-12.jpg', cat: 'sofa', caption: 'Contemporary sectional, statement cushions' },
+    { src: 'sofa/sofa-14.png', cat: 'sofa', caption: 'Blue L-shape sectional with ottomans' },
+    { src: 'sofa/sofa-15.png', cat: 'sofa', caption: 'Blush pink sectional sofa' },
+    { src: 'sofa/sofa-16.png', cat: 'sofa', caption: 'Cream tufted sectional with ottomans' },
+    { src: 'sofa/sofa-17.png', cat: 'sofa', caption: 'Grey L-shape sofa set' },
+    { src: 'sofa/sofa-18.png', cat: 'sofa', caption: 'Two-tone sofa with patterned cushions' },
+    { src: 'sofa/sofa-19.png', cat: 'sofa', caption: 'Blue sectional with matching ottomans' },
+    { src: 'sofa/sofa-20.png', cat: 'sofa', caption: 'Pink curved sofa set' },
+    { src: 'sofa/sofa-21.png', cat: 'sofa', caption: 'Mint sectional with ottomans' },
+    { src: 'sofa/sofa-22.png', cat: 'sofa', caption: 'Beige sectional with centre table' },
+    { src: 'sofa/sofa-23.png', cat: 'sofa', caption: 'Cream sectional with coffee table' },
+    { src: 'sofa/sofa-24.png', cat: 'sofa', caption: 'Black sectional sofa set' },
+    { src: 'sofa/sofa-25.png', cat: 'sofa', caption: 'Brown & beige two-tone sofa' },
+    { src: 'sofa/sofa-26.jpeg', cat: 'sofa', caption: 'Brown leatherette sectional' },
+    { src: 'sofa/sofa-27.png', cat: 'sofa', caption: 'Brown leatherette L-shape sofa' },
+    { src: 'sofa/sofa-28.png', cat: 'sofa', caption: 'Black sectional with round ottomans' },
+    { src: 'sofa/sofa-29.png', cat: 'sofa', caption: 'Cream sectional with chaise' },
+    { src: 'sofa/sofa-30.png', cat: 'sofa', caption: 'Blue & beige sectional sofa' },
+    { src: 'sofa/sofa-31.jpeg', cat: 'sofa', caption: 'Blue curved sofa with centre table' },
+    { src: 'sofa/sofa-32.png', cat: 'sofa', caption: 'Cream sectional with ottomans' },
+    { src: 'sofa/sofa-33.jpeg', cat: 'sofa', caption: 'Maroon sectional with ottomans' },
+    { src: 'sofa/sofa-34.jpeg', cat: 'sofa', caption: 'Beige sectional, layered cushions' }
   ];
 
   var galleryGrid = document.getElementById('galleryGrid');
