@@ -12,6 +12,23 @@ document.addEventListener('DOMContentLoaded', function () {
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  /* ---------------- Services accordion ---------------- */
+  var serviceCards = Array.prototype.slice.call(document.querySelectorAll('.service-card'));
+  serviceCards.forEach(function (card) {
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-expanded', 'false');
+    function toggleCard() {
+      var willOpen = !card.classList.contains('open');
+      card.classList.toggle('open');
+      card.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    }
+    card.addEventListener('click', toggleCard);
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleCard(); }
+    });
+  });
+
   /* ---------------- Sticky header + scrollspy ---------------- */
   var header = document.getElementById('siteHeader');
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
