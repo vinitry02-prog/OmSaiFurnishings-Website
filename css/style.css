@@ -178,6 +178,10 @@ input,select,textarea{ font-family:inherit; }
   display:flex; align-items:center; justify-content:space-between;
   gap:24px;
 }
+@media (max-width:400px){
+  .section-inner, .header-inner{ padding:0 18px; }
+  .header-inner{ gap:12px; }
+}
 .brand{ display:flex; align-items:center; gap:10px; }
 .brand-mark svg{ display:block; }
 .brand-text{ display:flex; flex-direction:column; line-height:1.2; }
@@ -238,7 +242,7 @@ input,select,textarea{ font-family:inherit; }
 
 @media (max-width:899px){
   .main-nav{
-    position:fixed; top:0; right:0; height:100vh; width:min(78vw,320px);
+    position:fixed; top:0; right:0; height:100vh; height:100dvh; width:min(78vw,320px);
     background:var(--ink-2);
     flex-direction:column;
     align-items:flex-start;
@@ -251,6 +255,8 @@ input,select,textarea{ font-family:inherit; }
   .main-nav.open{ transform:translateX(0); }
   .nav-toggle{ display:flex; }
   .header-whatsapp span{ display:none; }
+  .header-whatsapp{ padding:10px; }
+  .header-whatsapp svg{ margin:0; }
 }
 
 /* =========================================================
@@ -259,6 +265,7 @@ input,select,textarea{ font-family:inherit; }
 .hero{
   position:relative;
   min-height:100vh;
+  min-height:100dvh;
   display:flex; align-items:center;
   overflow:hidden;
   background:var(--ink);
@@ -304,6 +311,12 @@ input,select,textarea{ font-family:inherit; }
   margin:0 0 38px;
 }
 .hero-actions{ display:flex; gap:16px; flex-wrap:wrap; }
+
+@media (max-width:400px){
+  .btn{ white-space:normal; text-align:center; }
+  .btn-lg{ padding:14px 22px; font-size:14.5px; }
+  .hero-actions .btn{ flex:1 1 auto; justify-content:center; }
+}
 
 .scroll-cue{
   position:absolute; bottom:36px; left:50%; transform:translateX(-50%);
@@ -513,7 +526,10 @@ input,select,textarea{ font-family:inherit; }
 }
 
 @media (max-width:640px){
-  .gallery-grid{ columns:2 160px; }
+  .gallery-grid{ columns:2 140px; column-gap:10px; }
+}
+@media (max-width:380px){
+  .gallery-grid{ columns:1; }
 }
 
 /* Lightbox */
@@ -697,7 +713,7 @@ input,select,textarea{ font-family:inherit; }
 .reel-prev{ left:18px; }
 .reel-next{ right:18px; }
 @media (max-width:680px){
-  .reel-stage{ width:100vw; height:100vh; max-height:100vh; aspect-ratio:auto; border-radius:0; }
+  .reel-stage{ width:100vw; height:100vh; height:100dvh; max-height:100vh; max-height:100dvh; aspect-ratio:auto; border-radius:0; }
   .reel-close{ top:16px; right:16px; }
   .reel-nav{ width:42px; height:42px; }
   .reel-prev{ left:8px; }
@@ -924,4 +940,5 @@ input,select,textarea{ font-family:inherit; }
   .mobile-cta-bar{ display:flex; }
   .float-whatsapp{ bottom:78px; right:16px; width:50px; height:50px; }
   .back-to-top{ display:none; }
+  body{ padding-bottom:54px; }
 }
