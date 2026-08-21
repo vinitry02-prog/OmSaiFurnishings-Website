@@ -142,6 +142,13 @@ document.addEventListener('DOMContentLoaded', function () {
     currentIndex = realIndex;
     showLightbox();
   }
+
+  var floatGallery = document.getElementById('floatGallery');
+  if (floatGallery) {
+    floatGallery.addEventListener('click', function () {
+      openLightbox(0);
+    });
+  }
   function showLightbox() {
     var item = galleryData[currentIndex];
     if (!item) return;
