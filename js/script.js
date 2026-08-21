@@ -167,8 +167,101 @@ document.addEventListener('DOMContentLoaded', function () {
   var floatGallery = document.getElementById('floatGallery');
   if (floatGallery) {
     floatGallery.addEventListener('click', function () {
-      openLightbox(0);
+      openBook();
     });
+  }
+
+  /* ---------------- Interactive Flip-Book Gallery ---------------- */
+  var bookOverlay = document.getElementById('bookOverlay');
+  var bookPageEl = document.getElementById('bookPage');
+  var bookCounter = document.getElementById('bookCounter');
+  var bookPrevBtn = document.getElementById('bookPrev');
+  var bookNextBtn = document.getElementById('bookNext');
+  var bookCloseBtn = document.getElementById('bookClose');
+  var bookPages = [];
+  for (var bp = 0; bp < galleryData.length; bp += 2) {
+    bookPages.push(galleryData.slice(bp, bp + 2));
+  }
+  var bookIndex = 0;
+  var bookAnimating = false;
+
+  function bookCardHTML(item) {
+    if (!item) return '<div class="book-card"></div>';
+    var isSofa = item.cat === 'sofa';
+    var detail = isSofa
+      ? 'Framed, foamed and upholstered by hand to your room\u2019s exact size. Choose your own fabric, colour and cushioning.'
+      : 'Custom-built to your bedroom\u2019s size and finish, in the wood tone and upholstery of your choice.';
+    var waText = encodeURIComponent('Hi Om Sai Furnishings, I liked this design (' + item.caption + ') \u2014 can you tell me more?');
+    return '<div class="book-card">' +
+      '<div class="book-card-img"><img src="' + item.src + '" alt="' + item.caption + '" loading="lazy"></div>' +
+      '<div class="book-card-info">' +
+      '<h4>' + item.caption + '</h4>' +
+      '<p>' + detail + '</p>' +
+      '<a class="book-card-cta" href="https://wa.me/918510009791?text=' + waText + '" target="_blank" rel="noopener">Ask About This Design \u2192</a>' +
+      '</div></div>';
+  }
+
+  function renderBookPage() {
+    var pair = bookPages[bookIndex] || [];
+    bookPageEl.innerHTML = bookCardHTML(pair[0]) + bookCardHTML(pair[1]);
+    bookCounter.textContent = 'Page ' + (bookIndex + 1) + ' of ' + bookPages.length;
+  }
+
+  function openBook() {
+    bookIndex = 0;
+    renderBookPage();
+    bookOverlay.classList.add('open');
+    bookOverlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeBook() {
+    bookOverlay.classList.remove('open');
+    bookOverlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function flipBook(dir) {
+    if (bookAnimating || bookPages.length < 2) return;
+    var nextIndex = bookIndex + (dir === 'next' ? 1 : -1);
+    if (nextIndex < 0 || nextIndex >= bookPages.length) return;
+    bookAnimating = true;
+    var animClass = dir === 'next' ? 'flip-next' : 'flip-prev';
+    bookPageEl.classList.add(animClass);
+    setTimeout(function () {
+      bookIndex = nextIndex;
+      renderBookPage();
+    }, 300);
+    setTimeout(function () {
+      bookPageEl.classList.remove(animClass);
+      bookAnimating = false;
+    }, 600);
+  }
+
+  if (bookPrevBtn) bookPrevBtn.addEventListener('click', function () { flipBook('prev'); });
+  if (bookNextBtn) bookNextBtn.addEventListener('click', function () { flipBook('next'); });
+  if (bookCloseBtn) bookCloseBtn.addEventListener('click', closeBook);
+  if (bookOverlay) {
+    bookOverlay.addEventListener('click', function (e) {
+      if (e.target === bookOverlay) closeBook();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!bookOverlay || !bookOverlay.classList.contains('open')) return;
+    if (e.key === 'Escape') closeBook();
+    if (e.key === 'ArrowRight') flipBook('next');
+    if (e.key === 'ArrowLeft') flipBook('prev');
+  });
+  // Swipe support for mobile
+  var bookTouchStartX = 0;
+  if (document.getElementById('book')) {
+    document.getElementById('book').addEventListener('touchstart', function (e) {
+      bookTouchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    document.getElementById('book').addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].screenX - bookTouchStartX;
+      if (Math.abs(dx) > 40) flipBook(dx < 0 ? 'next' : 'prev');
+    }, { passive: true });
   }
   function showLightbox() {
     var item = galleryData[currentIndex];
