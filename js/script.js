@@ -12,23 +12,6 @@ document.addEventListener('DOMContentLoaded', function () {
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* ---------------- Services accordion ---------------- */
-  var serviceCards = Array.prototype.slice.call(document.querySelectorAll('.service-card'));
-  serviceCards.forEach(function (card) {
-    card.setAttribute('tabindex', '0');
-    card.setAttribute('role', 'button');
-    card.setAttribute('aria-expanded', 'false');
-    function toggleCard() {
-      var willOpen = !card.classList.contains('open');
-      card.classList.toggle('open');
-      card.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-    }
-    card.addEventListener('click', toggleCard);
-    card.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleCard(); }
-    });
-  });
-
   /* ---------------- Sticky header + scrollspy ---------------- */
   var header = document.getElementById('siteHeader');
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
@@ -515,5 +498,51 @@ document.addEventListener('DOMContentLoaded', function () {
       window.open(url, '_blank');
     });
   }
+
+  /* ---------------- Language toggle (English / Hindi) ---------------- */
+  (function () {
+    var STORAGE_KEY = 'osf_lang';
+    var langBtn = document.getElementById('langToggle');
+
+    function applyLanguage(lang) {
+      // Swap innerHTML for elements carrying a Hindi translation
+      var textEls = document.querySelectorAll('[data-hi]');
+      for (var i = 0; i < textEls.length; i++) {
+        var el = textEls[i];
+        if (typeof el.dataset.en === 'undefined') {
+          el.dataset.en = el.innerHTML;
+        }
+        el.innerHTML = (lang === 'hi') ? el.dataset.hi : el.dataset.en;
+      }
+
+      // Swap placeholders for form fields
+      var placeholderEls = document.querySelectorAll('[data-hi-placeholder]');
+      for (var j = 0; j < placeholderEls.length; j++) {
+        var pEl = placeholderEls[j];
+        if (typeof pEl.dataset.enPlaceholder === 'undefined') {
+          pEl.dataset.enPlaceholder = pEl.getAttribute('placeholder') || '';
+        }
+        pEl.setAttribute('placeholder', (lang === 'hi') ? pEl.dataset.hiPlaceholder : pEl.dataset.enPlaceholder);
+      }
+
+      document.documentElement.setAttribute('lang', lang);
+      if (langBtn) {
+        langBtn.textContent = (lang === 'hi') ? 'EN' : 'हिं';
+        langBtn.setAttribute('aria-label', (lang === 'hi') ? 'Switch to English' : 'हिंदी में बदलें');
+      }
+      try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* ignore storage errors */ }
+    }
+
+    var currentLang = 'en';
+    try { currentLang = localStorage.getItem(STORAGE_KEY) || 'en'; } catch (e) { /* ignore */ }
+    applyLanguage(currentLang);
+
+    if (langBtn) {
+      langBtn.addEventListener('click', function () {
+        currentLang = (currentLang === 'hi') ? 'en' : 'hi';
+        applyLanguage(currentLang);
+      });
+    }
+  })();
 
 });
