@@ -499,43 +499,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  /* ---------------- Shayari strip (hero, single animated line) ---------------- */
-  (function () {
-    var shayariList = [
-      "घर वो मंज़िल है जहाँ थकान भी सुकून बन जाए, हर दीवार पे अपनों की मुस्कान बन जाए, सोफे की गोद में जब शाम ढल जाए, हर दिन की भागदौड़ बस एक कहानी बन जाए।",
-      "ईंट-गारे से नहीं, अपनों की आहट से बनता है घर, हर कोने में बसी यादों की महक से बनता है घर, पर्दों की सिलवट, कुर्सी की गरमाहट, इन्हीं छोटी-छोटी बातों से सजता है घर।",
-      "जो सुकून सोफे की गोद में मिले, वो सुकून कहीं और नहीं मिलता, थका हुआ मुसाफ़िर भी दहलीज़ पे आके रुक जाता, कमरा चाहे छोटा हो या बड़ा, दिल से सजा हो तो, हर शाम वहाँ आके अपना ही घर लगता है।",
-      "अपना घर, अपनी शान, हर डिज़ाइन में हो अपनी पहचान, जो सोचा वही उतरे दीवारों पे, यही तो असली अरमान, हाथों की मेहनत, दिल की लगन जब मिल जाए, तब जाके बनता है एक सपनों का मकान।",
-      "खूबसूरत घर सपना नहीं, सही हाथों का हुनर है, हर सिलाई में मेहनत, हर डिज़ाइन में दिल का असर है, कुर्सी से लेकर पर्दे तक, हर चीज़ बोले आपकी कहानी, यही तो ओम साईं की सबसे बड़ी शान और पहचान है।",
-      "घर बनाना आसान है, घर को महसूस कराना हुनर है, आपकी सोच और हमारा हाथ जब मिल जाए, तो हर घर खास है, थकान चाहे जितनी हो सफर की, चौखट पे सुकून मिल जाता है, यही वो एहसास है जो हर घर को अपना बनाता है।"
-    ];
-
-    var line = document.getElementById('shayariLine');
-    if (line) {
-      var index = 0;
-      var holdMs = 5500;   // how long each line stays fully visible
-      var fadeMs = 900;    // must match the CSS transition duration
-
-      var showLine = function (i) {
-        line.textContent = shayariList[i];
-        // Force a reflow so the fade-in transition reliably re-triggers.
-        void line.offsetWidth;
-        line.classList.add('is-visible');
-      };
-
-      var cycle = function () {
-        line.classList.remove('is-visible');
-        setTimeout(function () {
-          index = (index + 1) % shayariList.length;
-          showLine(index);
-        }, fadeMs);
-      };
-
-      showLine(index);
-      setInterval(cycle, holdMs + fadeMs);
-    }
-  })();
-
   /* ---------------- Language toggle (English / Hindi) ---------------- */
   (function () {
     var STORAGE_KEY = 'osf_lang';
