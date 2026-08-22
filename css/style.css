@@ -387,49 +387,26 @@ input,select,textarea{ font-family:inherit; }
 }
 
 /* =========================================================
-   SHAYARI STRIP — single animated line, hero
+   SHAYARI TICKER — scrolling line, same mechanic as trust ticker
    ========================================================= */
-.shayari-strip{
-  position:absolute;
-  left:0; right:0;
-  bottom:78px;
-  z-index:1;
-  display:flex;
-  justify-content:center;
-  padding:0 32px;
-  pointer-events:none;
+.shayari-ticker{
+  background:var(--ink-2);
+  border-bottom:1px solid var(--line);
 }
-.shayari-line{
-  margin:0;
-  max-width:720px;
-  text-align:center;
-  font-family:var(--font-display);
-  font-style:italic;
-  font-weight:500;
-  font-size:16.5px;
-  line-height:1.55;
-  color:var(--ivory-dim);
-  opacity:0;
-  transform:translateY(10px);
-  transition:opacity 0.9s ease, transform 0.9s ease;
+.shayari-ticker .ticker-track{
+  animation-duration:70s; /* longer lines than the trust ticker, so it scrolls slower */
 }
-.shayari-line::before{ content:"\201C"; color:var(--gold-bright); }
-.shayari-line::after{ content:"\201D"; color:var(--gold-bright); }
-.shayari-line.is-visible{
-  opacity:1;
-  transform:translateY(0);
+.shayari-ticker .ticker-group span{
+  color:var(--gold-bright);
+  font-size:16px;
 }
-
+.shayari-ticker .ticker-group i{
+  color:var(--gold);
+  opacity:0.6;
+}
 @media (max-width:640px){
-  .shayari-strip{ bottom:118px; padding:0 22px; }
-  .shayari-line{ font-size:13.5px; line-height:1.5; }
-}
-@media (max-width:400px){
-  .shayari-strip{ bottom:112px; }
-}
-
-@media (prefers-reduced-motion: reduce){
-  .shayari-line{ transition:opacity 0.4s ease; transform:none !important; }
+  .shayari-ticker .ticker-group span{ font-size:14px; }
+  .shayari-ticker .ticker-track{ animation-duration:55s; }
 }
 
 /* =========================================================
