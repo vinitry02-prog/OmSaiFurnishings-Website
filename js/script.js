@@ -8,53 +8,6 @@ document.addEventListener('DOMContentLoaded', function () {
   // Fallback in case 'load' is slow to fire for the user
   setTimeout(function () { preloader.classList.add('hide'); }, 2500);
 
-  /* ---------------- Floating shayari (hero) ---------------- */
-  (function () {
-    var shayariList = [
-      "घर वो मंज़िल है जहाँ थकान भी सुकून बन जाए, हर दीवार पे अपनों की मुस्कान बन जाए, सोफे की गोद में जब शाम ढल जाए, हर दिन की भागदौड़ बस एक कहानी बन जाए।",
-      "ईंट-गारे से नहीं, अपनों की आहट से बनता है घर, हर कोने में बसी यादों की महक से बनता है घर, पर्दों की सिलवट, कुर्सी की गरमाहट, इन्हीं छोटी-छोटी बातों से सजता है घर।",
-      "जो सुकून सोफे की गोद में मिले, वो सुकून कहीं और नहीं मिलता, थका हुआ मुसाफ़िर भी दहलीज़ पे आके रुक जाता, कमरा चाहे छोटा हो या बड़ा, दिल से सजा हो तो, हर शाम वहाँ आके अपना ही घर लगता है।",
-      "अपना घर, अपनी शान, हर डिज़ाइन में हो अपनी पहचान, जो सोचा वही उतरे दीवारों पे, यही तो असली अरमान, हाथों की मेहनत, दिल की लगन जब मिल जाए, तब जाके बनता है एक सपनों का मकान।",
-      "खूबसूरत घर सपना नहीं, सही हाथों का हुनर है, हर सिलाई में मेहनत, हर डिज़ाइन में दिल का असर है, कुर्सी से लेकर पर्दे तक, हर चीज़ बोले आपकी कहानी, यही तो ओम साईं की सबसे बड़ी शान और पहचान है।",
-      "घर बनाना आसान है, घर को महसूस कराना हुनर है, आपकी सोच और हमारा हाथ जब मिल जाए, तो हर घर खास है, थकान चाहे जितनी हो सफर की, चौखट पे सुकून मिल जाता है, यही वो एहसास है जो हर घर को अपना बनाता है।"
-    ];
-
-    var chips = Array.prototype.slice.call(document.querySelectorAll('#shayariField .shayari-chip'));
-    if (!chips.length) return;
-
-    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var cycleMs = 9000;         // must match the CSS animation duration
-    var delays = [0, 3000, 6000]; // must match each chip's CSS animation-delay
-
-    chips.forEach(function (chip, chipIndex) {
-      var slot = Number(chip.getAttribute('data-shayari-slot')) || 0;
-      var startIndex = slot * 2; // spread chips across different lines of the list
-      var current = startIndex % shayariList.length;
-
-      // Set the first line immediately.
-      chip.textContent = shayariList[current];
-
-      function advance() {
-        current = (current + chips.length) % shayariList.length;
-        chip.textContent = shayariList[current];
-      }
-
-      // Swap the text while the chip is invisible (mid-way through its fade cycle),
-      // so the change is never visible to the user.
-      var initialDelay = delays[chipIndex % delays.length] + (cycleMs * 0.55);
-      setTimeout(function () {
-        advance();
-        setInterval(advance, cycleMs);
-      }, initialDelay);
-    });
-
-    // If the visitor prefers reduced motion, keep a slow, gentle crossfade
-    // instead of relying purely on the CSS drift/fade keyframes.
-    if (reduceMotion) {
-      chips.forEach(function (chip) { chip.style.animationDuration = '1.2s, 0s'; });
-    }
-  })();
-
   /* ---------------- Footer year ---------------- */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -545,5 +498,88 @@ document.addEventListener('DOMContentLoaded', function () {
       window.open(url, '_blank');
     });
   }
+
+  /* ---------------- Shayari strip (hero, single animated line) ---------------- */
+  (function () {
+    var shayariList = [
+      "घर वो मंज़िल है जहाँ थकान भी सुकून बन जाए, हर दीवार पे अपनों की मुस्कान बन जाए, सोफे की गोद में जब शाम ढल जाए, हर दिन की भागदौड़ बस एक कहानी बन जाए।",
+      "ईंट-गारे से नहीं, अपनों की आहट से बनता है घर, हर कोने में बसी यादों की महक से बनता है घर, पर्दों की सिलवट, कुर्सी की गरमाहट, इन्हीं छोटी-छोटी बातों से सजता है घर।",
+      "जो सुकून सोफे की गोद में मिले, वो सुकून कहीं और नहीं मिलता, थका हुआ मुसाफ़िर भी दहलीज़ पे आके रुक जाता, कमरा चाहे छोटा हो या बड़ा, दिल से सजा हो तो, हर शाम वहाँ आके अपना ही घर लगता है।",
+      "अपना घर, अपनी शान, हर डिज़ाइन में हो अपनी पहचान, जो सोचा वही उतरे दीवारों पे, यही तो असली अरमान, हाथों की मेहनत, दिल की लगन जब मिल जाए, तब जाके बनता है एक सपनों का मकान।",
+      "खूबसूरत घर सपना नहीं, सही हाथों का हुनर है, हर सिलाई में मेहनत, हर डिज़ाइन में दिल का असर है, कुर्सी से लेकर पर्दे तक, हर चीज़ बोले आपकी कहानी, यही तो ओम साईं की सबसे बड़ी शान और पहचान है।",
+      "घर बनाना आसान है, घर को महसूस कराना हुनर है, आपकी सोच और हमारा हाथ जब मिल जाए, तो हर घर खास है, थकान चाहे जितनी हो सफर की, चौखट पे सुकून मिल जाता है, यही वो एहसास है जो हर घर को अपना बनाता है।"
+    ];
+
+    var line = document.getElementById('shayariLine');
+    if (line) {
+      var index = 0;
+      var holdMs = 5500;   // how long each line stays fully visible
+      var fadeMs = 900;    // must match the CSS transition duration
+
+      var showLine = function (i) {
+        line.textContent = shayariList[i];
+        // Force a reflow so the fade-in transition reliably re-triggers.
+        void line.offsetWidth;
+        line.classList.add('is-visible');
+      };
+
+      var cycle = function () {
+        line.classList.remove('is-visible');
+        setTimeout(function () {
+          index = (index + 1) % shayariList.length;
+          showLine(index);
+        }, fadeMs);
+      };
+
+      showLine(index);
+      setInterval(cycle, holdMs + fadeMs);
+    }
+  })();
+
+  /* ---------------- Language toggle (English / Hindi) ---------------- */
+  (function () {
+    var STORAGE_KEY = 'osf_lang';
+    var langBtn = document.getElementById('langToggle');
+
+    function applyLanguage(lang) {
+      // Swap innerHTML for elements carrying a Hindi translation
+      var textEls = document.querySelectorAll('[data-hi]');
+      for (var i = 0; i < textEls.length; i++) {
+        var el = textEls[i];
+        if (typeof el.dataset.en === 'undefined') {
+          el.dataset.en = el.innerHTML;
+        }
+        el.innerHTML = (lang === 'hi') ? el.dataset.hi : el.dataset.en;
+      }
+
+      // Swap placeholders for form fields
+      var placeholderEls = document.querySelectorAll('[data-hi-placeholder]');
+      for (var j = 0; j < placeholderEls.length; j++) {
+        var pEl = placeholderEls[j];
+        if (typeof pEl.dataset.enPlaceholder === 'undefined') {
+          pEl.dataset.enPlaceholder = pEl.getAttribute('placeholder') || '';
+        }
+        pEl.setAttribute('placeholder', (lang === 'hi') ? pEl.dataset.hiPlaceholder : pEl.dataset.enPlaceholder);
+      }
+
+      document.documentElement.setAttribute('lang', lang);
+      if (langBtn) {
+        langBtn.textContent = (lang === 'hi') ? 'EN' : 'हिं';
+        langBtn.setAttribute('aria-label', (lang === 'hi') ? 'Switch to English' : 'हिंदी में बदलें');
+      }
+      try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* ignore storage errors */ }
+    }
+
+    var currentLang = 'en';
+    try { currentLang = localStorage.getItem(STORAGE_KEY) || 'en'; } catch (e) { /* ignore */ }
+    applyLanguage(currentLang);
+
+    if (langBtn) {
+      langBtn.addEventListener('click', function () {
+        currentLang = (currentLang === 'hi') ? 'en' : 'hi';
+        applyLanguage(currentLang);
+      });
+    }
+  })();
 
 });
